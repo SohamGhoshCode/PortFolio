@@ -8,23 +8,22 @@ export default function Skills() {
   useEffect(() => {
     const cards = gridRef.current?.querySelectorAll('.sc') ?? []
     cards.forEach(card => {
-      card.addEventListener('mousemove', (e: Event) => {
+      const el = card as HTMLElement
+      el.addEventListener('mousemove', (e: Event) => {
         const me = e as MouseEvent
-        const r = (card as HTMLElement).getBoundingClientRect()
+        const r = el.getBoundingClientRect()
         const cx = (me.clientX - r.left) / r.width
         const cy = (me.clientY - r.top) / r.height
-        ;(card as HTMLElement).style.setProperty('--mx', cx * 100 + '%')
-        ;(card as HTMLElement).style.setProperty('--my', cy * 100 + '%')
+        el.style.setProperty('--mx', cx * 100 + '%')
+        el.style.setProperty('--my', cy * 100 + '%')
         const dx = cx - 0.5, dy = cy - 0.5
-        ;(card as HTMLElement).style.transform =
-          `perspective(700px) rotateY(${dx * 14}deg) rotateX(${-dy * 14}deg) scale(1.03)`
+        el.style.transform = `perspective(800px) rotateY(${dx*16}deg) rotateX(${-dy*16}deg) scale(1.04) translateZ(8px)`
       })
-      card.addEventListener('mouseleave', () => {
-        ;(card as HTMLElement).style.transform = ''
-        ;(card as HTMLElement).style.transition = 'transform .5s cubic-bezier(.23,1,.32,1), border-color .3s, box-shadow .3s'
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = ''; el.style.transition = 'transform .6s cubic-bezier(.23,1,.32,1),border-color .3s,box-shadow .3s'
       })
-      card.addEventListener('mouseenter', () => {
-        ;(card as HTMLElement).style.transition = 'transform .08s linear, border-color .3s, box-shadow .3s'
+      el.addEventListener('mouseenter', () => {
+        el.style.transition = 'transform .08s linear,border-color .3s,box-shadow .3s'
       })
     })
   }, [])
@@ -34,42 +33,18 @@ export default function Skills() {
       <div className="slabel">Tech Arsenal</div>
       <h2 className="stitle rev">My <span className="ac">Skills</span> &amp; Stack</h2>
       <div className="sg" ref={gridRef}>
-        <div className="sc rev">
-          <div className="sc-icon">⚡</div>
-          <div className="sc-t">Languages</div>
-          <div className="tags">
-            {['C','C++','JavaScript ES6+','Java','Python','PHP','HTML5','CSS3'].map(t=>(
-              <span key={t} className="tag">{t}</span>
-            ))}
+        {[
+          { icon:'⚡', title:'Languages', tags:['C','C++','JavaScript ES6+','Java','Python','PHP','HTML5','CSS3'] },
+          { icon:'🚀', title:'Frameworks', tags:['React.js','Next.js','Node.js','Express.js','Tailwind CSS','Bootstrap'] },
+          { icon:'🛠️', title:'Tools & Platforms', tags:['MySQL','MongoDB','Git/GitHub','Postman','Figma','Netlify','Cloudinary','REST API'] },
+          { icon:'🧠', title:'Soft Skills', tags:['Problem-Solving','Team Player','Project Management','Adaptability'] },
+        ].map((s,i) => (
+          <div key={i} className="sc rev" style={{transitionDelay:`${i*.1}s`}}>
+            <div className="sc-icon">{s.icon}</div>
+            <div className="sc-t">{s.title}</div>
+            <div className="tags">{s.tags.map(t=><span key={t} className="tag">{t}</span>)}</div>
           </div>
-        </div>
-        <div className="sc rev" style={{transitionDelay:'.1s'}}>
-          <div className="sc-icon">🚀</div>
-          <div className="sc-t">Frameworks</div>
-          <div className="tags">
-            {['React.js','Next.js','Node.js','Express.js','Tailwind CSS','Bootstrap'].map(t=>(
-              <span key={t} className="tag">{t}</span>
-            ))}
-          </div>
-        </div>
-        <div className="sc rev" style={{transitionDelay:'.2s'}}>
-          <div className="sc-icon">🛠️</div>
-          <div className="sc-t">Tools &amp; Platforms</div>
-          <div className="tags">
-            {['MySQL','MongoDB','Git/GitHub','Postman','Figma','Netlify','Cloudinary','REST API'].map(t=>(
-              <span key={t} className="tag">{t}</span>
-            ))}
-          </div>
-        </div>
-        <div className="sc rev" style={{transitionDelay:'.3s'}}>
-          <div className="sc-icon">🧠</div>
-          <div className="sc-t">Soft Skills</div>
-          <div className="tags">
-            {['Problem-Solving','Team Player','Project Management','Adaptability'].map(t=>(
-              <span key={t} className="tag">{t}</span>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   )
