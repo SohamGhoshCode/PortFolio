@@ -441,6 +441,136 @@ nav {
 }
 .tb:hover { background:rgba(157,78,221,.22); border-color:var(--purple); transform:scale(1.12) translateY(-2px); box-shadow:0 4px 14px rgba(157,78,221,.32); }
 
+/* ── PROJECT SHOWCASE CARDS ──────────── */
+.psc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(370px, 1fr));
+  gap: 2rem;
+}
+.psc {
+  background: rgba(3,8,24,0.70);
+  border: 1px solid rgba(var(--accent-rgb, 0,212,255), 0.12);
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  position: relative;
+  transform-style: preserve-3d; will-change: transform; cursor: none;
+  transition: box-shadow .35s, border-color .35s, transform .08s linear;
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: 0 8px 40px rgba(0,0,0,.45);
+}
+/* radial mouse-follow glow */
+.psc::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(circle at var(--px,50%) var(--py,50%), rgba(0,212,255,.09) 0%, transparent 60%);
+  opacity: 0; transition: opacity .45s;
+}
+/* animated accent border on hover */
+.psc::after {
+  content: ''; position: absolute; inset: -1.5px; border-radius: 23px; z-index: -1; pointer-events: none;
+  background: linear-gradient(135deg, var(--accent,#00d4ff), var(--purple), var(--pink), var(--accent,#00d4ff));
+  background-size: 400% 400%;
+  opacity: 0; transition: opacity .4s;
+  animation: borderFlow 3s linear infinite;
+}
+.psc:hover { border-color: transparent; box-shadow: 0 40px 90px rgba(0,0,0,.7), 0 0 70px rgba(0,212,255,.1); }
+.psc:hover::before { opacity: 1; }
+.psc:hover::after  { opacity: 0.6; }
+
+/* ── image block ── */
+.psc-img-wrap {
+  position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden;
+  background: #020814;
+}
+.psc-img {
+  width: 100%; height: 100%; object-fit: cover; object-position: top center;
+  display: block;
+  transition: transform .65s cubic-bezier(.23,1,.32,1), filter .4s;
+  filter: brightness(.88) saturate(1.1);
+}
+.psc:hover .psc-img { transform: scale(1.06); filter: brightness(1) saturate(1.25); }
+
+/* dark gradient at bottom of image so text is readable */
+.psc-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 35%, rgba(3,8,24,.72) 70%, rgba(3,8,24,.98) 100%);
+  z-index: 2;
+}
+/* subtle shine sweep on hover */
+.psc-img-shine {
+  position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent);
+  transform: skewX(-15deg); z-index: 3; pointer-events: none;
+  transition: left .7s cubic-bezier(.23,1,.32,1);
+}
+.psc:hover .psc-img-shine { left: 140%; }
+
+/* floating overlay badges */
+.psc-float-num {
+  position: absolute; top: .85rem; left: 1rem; z-index: 4;
+  font-family: 'Share Tech Mono', monospace; font-size: .65rem;
+  color: rgba(0,212,255,.7); letter-spacing: .12em;
+  text-shadow: 0 0 10px rgba(0,212,255,.5);
+}
+.psc-float-badge {
+  position: absolute; top: .7rem; right: 1rem; z-index: 4;
+  font-family: 'Share Tech Mono', monospace; font-size: .6rem;
+  padding: .22rem .65rem; border-radius: 5px; border: 1px solid;
+  backdrop-filter: blur(8px);
+}
+
+/* ── content block ── */
+.psc-body {
+  padding: 1.5rem 1.7rem 1.8rem;
+  display: flex; flex-direction: column; gap: .75rem; flex: 1;
+  position: relative; z-index: 2;
+}
+.psc-title {
+  font-family: 'Orbitron', monospace; font-size: 1.05rem; font-weight: 800;
+  color: var(--white); line-height: 1.3;
+  text-shadow: 0 0 18px rgba(0,212,255,.08);
+}
+.psc-desc {
+  font-size: .87rem; color: rgba(130,140,175,.88); line-height: 1.82; flex: 1;
+}
+.psc-tech {
+  display: flex; flex-wrap: wrap; gap: .4rem;
+  padding-top: .8rem; border-top: 1px solid rgba(0,212,255,.07);
+}
+
+/* ── action buttons ── */
+.psc-links { display: flex; gap: .7rem; margin-top: .55rem; flex-wrap: wrap; }
+.psc-btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-family: 'Share Tech Mono', monospace; font-size: .62rem;
+  letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+  padding: .42rem 1.05rem; border-radius: 7px; border: 1px solid;
+  cursor: none; transition: transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .28s, background .22s;
+}
+.psc-btn-live {
+  color: var(--green); border-color: rgba(6,255,165,.35); background: rgba(6,255,165,.06);
+}
+.psc-btn-live:hover {
+  background: rgba(6,255,165,.14); border-color: var(--green);
+  box-shadow: 0 0 28px rgba(6,255,165,.45); transform: translateY(-3px) scale(1.04);
+}
+.psc-btn-gh {
+  color: rgba(180,190,225,.8); border-color: rgba(255,255,255,.1); background: rgba(255,255,255,.03);
+}
+.psc-btn-gh:hover {
+  background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.25);
+  box-shadow: 0 0 22px rgba(255,255,255,.1); transform: translateY(-3px) scale(1.04);
+}
+.psc-btn-wip {
+  color: var(--yellow); border-color: rgba(255,214,10,.3); background: rgba(255,214,10,.06);
+}
+
+/* ── responsive ── */
+@media(max-width:960px){
+  .psc-grid { grid-template-columns: 1fr; }
+}
+
 /* ── TIMELINE ────────────────────────── */
 .tl { position:relative; padding-left:2.5rem; }
 .tl::before {
