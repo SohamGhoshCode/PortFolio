@@ -35,19 +35,19 @@ export default function Projects() {
       <div className="pg" ref={gridRef}>
         <div className="pc feat rev">
           <div className="pc-h"><div className="pc-num">// 01</div><div className="pc-badge">SINCE FEB '26</div></div>
-          <div className="pc-title"><a href="https://github.com/SohamGhoshCode" target="_blank">ASAP! — AI Website Generator ↗</a></div>
+          <div className="pc-title"><a href="https://github.com/SohamGhoshCode/ASAP" target="_blank">ASAP! — AI Website Generator ↗</a></div>
           <div className="pc-desc">AI-powered generator producing complete, production-ready websites with one click. Inline editing, Clerk auth, Drizzle ORM + Neon storage, ImageKit media.</div>
           <div className="pc-tech">{['Next.js','React','TypeScript','Tailwind','Clerk','Drizzle ORM','Neon','ImageKit'].map(t=><span key={t} className="tb">{t}</span>)}</div>
         </div>
         <div className="pc feat rev" style={{transitionDelay:'.1s'}}>
           <div className="pc-h"><div className="pc-num">// 02</div><div className="pc-badge" style={{background:'rgba(6,255,165,.12)',borderColor:'rgba(6,255,165,.4)',color:'var(--green)'}}>✅ COMPLETED</div></div>
-          <div className="pc-title"><a href="https://github.com/SohamGhoshCode" target="_blank">Trendiio — Social Media Platform ↗</a></div>
+          <div className="pc-title"><a href="https://trendiio.vercel.app/profile" target="_blank">Trendiio — Social Media Platform ↗</a></div>
           <div className="pc-desc">Production-grade social platform — real-time chat, feeds, follow/unfollow, stories, advanced search. Inngest background jobs, WebSocket, CDN via ImageKit.</div>
           <div className="pc-tech">{['MongoDB','Express.js','React.js','Node.js','Clerk','Inngest','ImageKit','WebSockets'].map(t=><span key={t} className="tb">{t}</span>)}</div>
         </div>
         <div className="pc rev" style={{transitionDelay:'.2s'}}>
           <div className="pc-h"><div className="pc-num">// 03</div><div className="pc-badge" style={{background:'rgba(6,255,165,.12)',borderColor:'rgba(6,255,165,.4)',color:'var(--green)'}}>✅ COMPLETED</div></div>
-          <div className="pc-title"><a href="https://github.com/SohamGhoshCode" target="_blank">VidFlow — Video Streaming Backend ↗</a></div>
+          <div className="pc-title"><a href="https://github.com/SohamGhoshCode/Vid_Flow" target="_blank">VidFlow — Video Streaming Backend ↗</a></div>
           <div className="pc-desc">Full video streaming backend with JWT auth, Cloudinary uploads, likes/comments/subscriptions, and RBAC + rate limiting middleware.</div>
           <div className="pc-tech">{['Node.js','Express.js','MongoDB','Mongoose','JWT','bcrypt','Cloudinary'].map(t=><span key={t} className="tb">{t}</span>)}</div>
         </div>
