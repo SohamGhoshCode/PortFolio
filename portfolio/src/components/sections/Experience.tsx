@@ -18,15 +18,23 @@ export default function Experience() {
   return (
     <div className="sw" id="experience" ref={ref}>
       <div className="slabel">Experience</div>
-      <h2 className="stitle rev">Training &amp; <span className="ac">Internship</span></h2>
+      <h2 className="stitle rev"><span className="ac">Training</span></h2>
       <div className="training-card rev">
         <div className="tc-corner tl"/><div className="tc-corner tr"/><div className="tc-corner bl"/><div className="tc-corner br"/>
-        <div className="train-badge">INTERNSHIP COMPLETED</div>
+        <div className="train-badge">TRAINING COMPLETED</div>
         <div style={{display:'flex',flexWrap:'wrap',justifyContent:'space-between',alignItems:'flex-start',gap:'1rem',marginBottom:'1rem'}}>
           <div>
             <div style={{fontFamily:'Share Tech Mono,monospace',fontSize:'.68rem',color:'var(--cyan)',letterSpacing:'.12em',marginBottom:'.3rem'}}>JUN '25 — JUL '25</div>
-            <div style={{fontFamily:'Orbitron,monospace',fontSize:'1rem',fontWeight:700,marginBottom:'.2rem'}}>Summer Intern — Java Application Development</div>
-            <div style={{fontSize:'.8rem',color:'var(--purple)',fontWeight:600}}>Certificate Awarded 🏅</div>
+            <div style={{fontFamily:'Orbitron,monospace',fontSize:'1rem',fontWeight:700,marginBottom:'.2rem'}}>Summer Training — Java Application Development</div>
+            <a 
+              href="https://drive.google.com/file/d/1Hz8AkQmDkAdsKi20MbuWhn59OWxUEAYf/view?usp=sharing" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              style={{position:'relative',zIndex:10,pointerEvents:'auto',fontSize:'.8rem',color:'var(--purple)',fontWeight:600,textDecoration:'none',display:'inline-flex',alignItems:'center',gap:'.3rem',borderBottom:'1px dashed var(--purple)'}}
+            >
+              Certificate Awarded 🏅
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7z"/></svg>
+            </a>
           </div>
           <div style={{display:'flex',gap:'.5rem',flexWrap:'wrap'}}>
             {chips.map(c=>(

@@ -35,7 +35,7 @@ const R_BRIGHT = '#d01818'
 const R_LIGHT  = '#e83030'
 const B_DARK   = '#060820'
 const B_MID    = '#0e1545'
-const B_RIM    = '#162066'
+// const B_RIM    = '#162066'
 const BLACK    = '#080808'
 const WEB_COL  = '#220000'   // very dark web lines on red
 const LENS_W   = '#d8eeff'
@@ -59,7 +59,7 @@ function drawAmazingSpiderMan(
   // ── Pose-dependent limb targets ────────────────────────────────
   const isSwing  = pose === 'swing'
   const isCrawl  = pose === 'crawl'
-  const isRun    = pose === 'run'
+  // const isRun    = pose === 'run'
   const isShoot  = pose === 'shoot'
 
   const bob = isSwing ? s(t) * 2.2 : isCrawl ? Math.abs(s(t * 2.8)) * 2.5 : 0
@@ -392,7 +392,7 @@ export default function UnifiedCanvas() {
   const [spideyOn, setSpideyOn] = useState(false)
   const [bubble, setBubble]     = useState({ text:'', visible:false, x:0, y:0 })
   const [btnPulse, setBtnPulse] = useState(false)
-  const bubbleTimer = useRef<ReturnType<typeof setTimeout>>()
+  const bubbleTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const showBubble = useCallback((sx:number, sy:number, text?:string) => {
     const msg = text ?? QUIPS[Math.floor(Math.random()*QUIPS.length)]

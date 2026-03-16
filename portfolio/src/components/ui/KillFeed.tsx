@@ -27,7 +27,7 @@ function shuffle<T>(a: T[]) {
 export default function KillFeed() {
   const feedRef = useRef<HTMLDivElement>(null)
   const poolRef = useRef([...kfData])
-  const timerRef = useRef<ReturnType<typeof setTimeout>>()
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     const spawn = () => {
