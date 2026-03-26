@@ -25,7 +25,7 @@ const projects = [
     desc: 'Production-grade social platform — real-time chat, feeds, follow/unfollow, stories, advanced search. Inngest background jobs, WebSocket, CDN via ImageKit.',
     tech: ['MongoDB','Express.js','React.js','Node.js','Clerk','Inngest','ImageKit','WebSockets'],
     img: trendiioImg,
-    github: null,
+    github: 'https://github.com/SohamGhoshCode/trendiio',
     live: 'https://trendiio.vercel.app/profile',
     accent: '#06ffa5',
   },
